@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Figurinha Inteligente 001 - Objetivo da Auditoria</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(135deg,#071b3a,#123f7a);color:#0f172a;padding:14px}
+.app{max-width:460px;margin:auto;background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.35);border:4px solid #facc15}
+.header{background:linear-gradient(135deg,#06142d,#0f2f5f);color:white;text-align:center;padding:18px}
+.header h1{margin:0;font-size:24px;line-height:1.1}
+.header p{margin:7px 0 0;font-weight:bold;color:#dbeafe}
+.card-sticker{margin:16px;border-radius:24px;background:linear-gradient(135deg,#0f2f5f,#0b1220);border:5px solid #facc15;color:white;padding:18px;text-align:center;box-shadow:0 12px 28px rgba(0,0,0,.28)}
+.num{display:inline-block;background:#fff;color:#0f2f5f;border-radius:14px;padding:8px 16px;font-size:30px;font-weight:900;margin-bottom:8px}
+.title{font-size:26px;font-weight:900;text-transform:uppercase;line-height:1.05}
+.icon{font-size:70px;margin:10px 0}
+.text{font-size:18px;line-height:1.35;font-weight:800}
+.keyword{background:#facc15;color:#000;border-radius:999px;padding:8px 12px;margin-top:12px;font-weight:900;display:inline-block}
+.qrbox{background:#fff;border-radius:18px;padding:12px;margin:16px auto 6px;width:190px}
+.qrbox img{width:100%;display:block}
+.url{font-size:11px;word-break:break-all;color:#dbeafe;margin-top:8px}
+.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:0 16px 10px}
+.tab{border:0;border-radius:14px;background:#dbeafe;color:#0f2f5f;padding:12px 5px;font-weight:900}
+.section{display:none;padding:16px}
+.section.active{display:block}
+.box{background:#f8fafc;border:3px solid #dbeafe;border-radius:20px;padding:16px;margin-bottom:14px}
+.box h2{margin:0 0 10px;color:#0f2f5f;text-align:center}
+.flip{min-height:210px;display:flex;align-items:center;justify-content:center;text-align:center;background:linear-gradient(135deg,#eff6ff,#fff);border:3px solid #bfdbfe;border-radius:22px;padding:18px;font-size:24px;font-weight:900;line-height:1.25;cursor:pointer}
+.answer{display:none;color:#065f46}
+.quiz button{display:block;width:100%;border:0;border-radius:14px;padding:13px;margin:8px 0;font-size:17px;font-weight:800;background:#eff6ff;color:#0f172a;border:2px solid #bfdbfe}
+.quiz button.correct{background:#22c55e;color:#000;border-color:#14532d}
+.quiz button.wrong{background:#ef4444;color:#fff;border-color:#7f1d1d}
+.feedback{font-size:18px;font-weight:900;text-align:center;margin-top:10px}
+.map{font-size:20px;font-weight:900;text-align:center;line-height:1.7;color:#0f2f5f}
+.footer{background:#06142d;color:white;text-align:center;padding:11px;font-size:13px;font-weight:900}
+.small{font-size:14px;color:#475569;font-weight:700;line-height:1.45}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="header">
+    <h1>🏆 FIGURINHA INTELIGENTE</h1>
+    <p>Álbum de Auditoria • NBC TA 200</p>
+  </div>
+  <div class="card-sticker">
+    <div class="num">001</div>
+    <div class="title">Objetivo da Auditoria</div>
+    <div class="icon">🔎📊</div>
+    <div class="text">Aumentar o grau de <span style="color:#facc15">confiança</span> dos usuários nas demonstrações contábeis.</div>
+    <div class="keyword">Palavra-chave: CONFIANÇA</div>
+    <div class="qrbox"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASgAAAEoAQAAAADDfFG0AAAB80lEQVR4nO2aS47DMAxDHwe5/5U5C0m203bRVazBWC36iQmUMGSJYirzRfx8Azqog3oPV4I5n8avK+7K/nnUBbE/Assw3iSPla7s9+wXitSSQSDH3mmstGW/ab8ihCyvB3Mjrz+Asi0AMV878GqFuoA1k5TfBZlre3h1Ra398f1RkK7sn0fJ68es+GB06tenuKIfRkuEuV0md1C4Lft959HOTx5Vy6NRnvP4gjKSkW3AVm6eicxrzv5plENLiCxaMkaolnqzfxZ1gWtrqn4Z5Ew5QKd+zUj9lYkVGVa1fq50Zb9r3o5GGCULqMMYk+QWXp1RKSGMBBKWh2XhjbyaosKHUBaulGFEYkn7eDVGRRtUjY1xQMsNO/7XJ1R4XlH1BbKdwv/U+yXkOTc61US8OB6beHVFadSsqFvVEWveFj76644Soe89ZdfUY7Frjdk/jLpSzo/kStmVJmtarl3Z79JfzvaY5zHn7WiSR6/ewsNN9TR04mp9O37OjNVfLf/GeT49qn5X9lvqV+p5Z29M3epFurZlv8n/GkeRVKt5Gg2Sj75/RUlhR4xbHOF8SXWlNftdKNV0XckVreD40Wss/weIklXOl8u4OHriDZX3ORQJNTumw5duzv5R1MVokDX9KIbG8Fx17nfcYtFfD/3iQf0n1C+b/BQSnEml0wAAAABJRU5ErkJggg==" alt="QR Code"></div>
+    <div class="url">QR exemplo: https://professormoreira.github.io/auditoria001</div>
+  </div>
+  <div class="tabs">
+    <button class="tab" onclick="showTab('flash')">🎴 Flashcard</button>
+    <button class="tab" onclick="showTab('quiz')">🎯 Quiz</button>
+    <button class="tab" onclick="showTab('mapa')">🧠 Mapa</button>
+  </div>
+  <section id="flash" class="section active">
+    <div class="box">
+      <h2>🎴 Flashcard</h2>
+      <div class="flip" onclick="flipCard()">
+        <div id="front">Qual é o objetivo da auditoria?</div>
+        <div id="back" class="answer">Aumentar o grau de confiança dos usuários nas demonstrações contábeis.<br><br>📚 NBC TA 200</div>
+      </div>
+      <p class="small">Toque no cartão para virar.</p>
+    </div>
+  </section>
+  <section id="quiz" class="section">
+    <div class="box quiz">
+      <h2>🎯 Mini Quiz</h2>
+      <p><b>Qual é o principal objetivo da auditoria independente?</b></p>
+      <button onclick="mark(this,false)">A) Elaborar demonstrações contábeis</button>
+      <button onclick="mark(this,false)">B) Garantir ausência total de fraudes</button>
+      <button onclick="mark(this,true)">C) Aumentar o grau de confiança dos usuários</button>
+      <button onclick="mark(this,false)">D) Apurar tributos da entidade</button>
+      <div id="feed" class="feedback"></div>
+    </div>
+  </section>
+  <section id="mapa" class="section">
+    <div class="box">
+      <h2>🧠 Mapa Mental Rápido</h2>
+      <div class="map">AUDITORIA<br>⬇️<br>Confiança dos usuários<br>⬇️<br>Opinião do auditor<br>⬇️<br>Segurança razoável<br>⬇️<br>NBC TA 200</div>
+    </div>
+  </section>
+  <div class="footer">Curso de Contabilidade Professor Moreira • WhatsApp (61) 98532-3574</div>
+</div>
+<script>
+function showTab(id){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active')}
+function flipCard(){const f=document.getElementById('front'),b=document.getElementById('back'); if(b.style.display==='block'){b.style.display='none';f.style.display='block'}else{b.style.display='block';f.style.display='none'}}
+function mark(btn,ok){document.querySelectorAll('.quiz button').forEach(b=>{b.disabled=true;if(b.textContent.startsWith('C)'))b.classList.add('correct')}); if(!ok)btn.classList.add('wrong'); document.getElementById('feed').innerHTML=ok?'✅ Correto! Auditoria aumenta a confiança dos usuários.':'❌ Revise: a resposta correta é a letra C.'}
+</script>
+</body>
+</html>
